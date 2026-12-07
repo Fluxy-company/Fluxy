@@ -4,6 +4,12 @@ import { navLinks as navLinksPadrao, identidade as identidadePadrao } from '../d
 import { useConteudo } from '../contexts/ConteudoContext'
 import { useAuth } from '../contexts/AuthContext'
 
+// Cor do botão de login por instância EC2 (injetada no index.html pelo container)
+const INSTANCE_COLORS = { 1: '#2563eb', 2: '#dc2626' }
+const frontendInstance = document.querySelector('meta[name="frontend-instance"]')?.content
+const instanceColor = INSTANCE_COLORS[frontendInstance]
+const loginStyle = instanceColor ? { color: instanceColor, borderColor: instanceColor } : undefined
+
 export default function Header() {
   const navLinks = useConteudo('navLinks', navLinksPadrao)
   const identidade = useConteudo('identidade', identidadePadrao)
@@ -86,6 +92,7 @@ export default function Header() {
             <NavLink
               to="/cadastro"
               title="Entrar ou cadastrar-se"
+              style={loginStyle}
               className="font-label text-[11px] tracking-[0.08em] uppercase text-teal-accessible cursor-pointer inline-flex items-center gap-1.5"
             >
               <i className="ph-light ph-lock-key text-[15px]" />
@@ -146,6 +153,7 @@ export default function Header() {
               <NavLink
                 to="/login"
                 onClick={() => setMenuOpen(false)}
+                style={loginStyle}
                 className="flex-1 text-center py-3 font-label text-[12px] tracking-[0.08em] uppercase text-teal-accessible border-[1.5px] border-teal-accessible rounded-md2 cursor-pointer"
               >
                 Login

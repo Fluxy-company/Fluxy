@@ -134,7 +134,7 @@ resource "aws_instance" "frontend" {
   associate_public_ip_address = true
   vpc_security_group_ids      = [aws_security_group.frontend.id]
   iam_instance_profile        = var.instance_profile
-  user_data                   = templatefile("${path.module}/templates/frontend.sh.tftpl", { docker_namespace = var.docker_namespace })
+  user_data                   = templatefile("${path.module}/templates/frontend.sh.tftpl", { docker_namespace = var.docker_namespace, instance_id = each.key })
 
   metadata_options {
     http_tokens = "required"
