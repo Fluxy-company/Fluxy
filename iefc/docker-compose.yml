@@ -71,6 +71,10 @@ services:
       - "${IEFC_APP_PORT:-8080}:8080"
     env_file:
       - .env
+    environment:
+      STORAGE_LOCAL_DIR: /app/uploads
+    volumes:
+      - iefc-uploads:/app/uploads
     depends_on:
       iefc-db:
         condition: service_healthy
@@ -144,6 +148,7 @@ volumes:
   iefc-maven-cache:
   redis-data:
   rabbitmq-data:
+  iefc-uploads:
 
 networks:
   app-network:

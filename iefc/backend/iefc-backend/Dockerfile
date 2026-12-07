@@ -33,7 +33,7 @@ WORKDIR /app
 
 RUN addgroup -S spring && adduser -S spring -G spring
 COPY --from=build /app/target/*.jar app.jar
-RUN chown spring:spring app.jar
+RUN mkdir -p /app/uploads && chown -R spring:spring /app/uploads && chown spring:spring app.jar
 USER spring
 
 EXPOSE 8080
