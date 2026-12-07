@@ -31,11 +31,16 @@ FROM nginx:stable-alpine AS prod
 
 COPY --from=builder /app/dist /usr/share/nginx/html
 
-# Configuração para SPA (React Router)
+# Substitui __FRONTEND_INSTANCE__ no index.html pelo valor de FRONTEND_INSTANCE ao iniciar
+COPY docker-entrypoint.d/40-frontend-instance.sh /docker-entrypoint.d/40-frontend-instance.sh
+RUN chmod +x /docker-entrypoint.d/40-frontend-instance.sh
+
+# Configuração para SPA (React Router); index.html sem cache para refletir a instância roteada
 RUN echo 'server { \
     listen 80; \
     root /usr/share/nginx/html; \
     index index.html; \
+    location = /index.html { add_header Cache-Control "no-store"; } \
     location / { try_files $uri $uri/ /index.html; } \
     }' > /etc/nginx/conf.d/default.conf
 
