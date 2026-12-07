@@ -1,8 +1,11 @@
 import { NavLink } from 'react-router-dom'
 
-import { navLinks } from '../data/siteData'
+import { navLinks as navLinksPadrao, identidade as identidadePadrao } from '../data/siteData'
+import { useConteudo } from '../contexts/ConteudoContext'
 
 export default function Footer() {
+  const navLinks = useConteudo('navLinks', navLinksPadrao)
+  const identidade = useConteudo('identidade', identidadePadrao)
   return (
     <footer className="bg-navy text-on-dark px-6 md:px-10 pt-12 pb-8">
 
@@ -10,9 +13,9 @@ export default function Footer() {
 
         <div>
           <img
-            src="/iefc-branco.svg"
+            src={identidade.logoRodape || '/iefc-branco.svg'}
             alt="IEFC"
-            className="h-[52px] mb-4"
+            className="h-[52px] w-auto mb-4"
           />
 
           <p className="text-[14px] leading-relaxed text-on-dark-muted max-w-[280px]">

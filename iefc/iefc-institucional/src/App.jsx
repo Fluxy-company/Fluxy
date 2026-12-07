@@ -15,6 +15,8 @@ import Blog from './pages/Blog'
 import Pagina404 from './pages/Pagina404'
 import PainelColaboradoresPendentes from './pages/painel/PainelColaboradoresPendentes'
 import PainelAdministradores from './pages/painel/PainelAdministradores'
+import PainelSite from './pages/painel/PainelSite'
+import PainelCalendario from './pages/painel/PainelCalendario'
 import MeusCursos from './pages/MeusCursos'
 import RotaPorPapel from './components/RotaPorPapel'
 import RotaProtegida from './components/RotaProtegida'
@@ -59,6 +61,24 @@ export default function App() {
         element={
           <RotaPorPapel papeis={['ADMIN']}>
             <PainelAdministradores />
+          </RotaPorPapel>
+        }
+      />
+
+      <Route
+        path="/painel/site"
+        element={
+          <RotaPorPapel papeis={['ADMIN']}>
+            <PainelSite />
+          </RotaPorPapel>
+        }
+      />
+
+      <Route
+        path="/painel/calendario"
+        element={
+          <RotaPorPapel papeis={['ADMIN', 'COLABORADOR']}>
+            <PainelCalendario />
           </RotaPorPapel>
         }
       />

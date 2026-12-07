@@ -1,6 +1,11 @@
 import fabianaFoto from '../assets/images/equipe/fabiana.jpeg'
 import andreaFoto from '../assets/images/equipe/andrea.jpg'
 
+export const identidade = {
+  logoPrincipal: '/iefc-azul.svg',
+  logoRodape: '/iefc-branco.svg',
+}
+
 export const navLinks = [
   { label: 'Quem Somos', to: '/quem-somos' },
   { label: 'O que fazemos', to: '/o-que-fazemos' },
@@ -26,6 +31,7 @@ export const programs = [
     tint: 'var(--teal)',
     desc: 'Para alunos do ensino médio. Física moderna e Ciência de ponta, ao alcance de quem quiser.',
     link: true,
+    imagem: '',
   },
   {
     slug: 'verita',
@@ -35,6 +41,7 @@ export const programs = [
     tint: 'var(--blue-gray)',
     desc: 'Formação continuada de professores da rede pública, com material pronto para a sala de aula.',
     link: false,
+    imagem: '',
   },
   {
     slug: 'anima',
@@ -44,6 +51,7 @@ export const programs = [
     tint: 'var(--teal)',
     desc: 'Divulgação científica para entusiastas: Ciência avançada em linguagem acessível a todos.',
     link: false,
+    imagem: '',
   },
   {
     slug: 'bolsas',
@@ -53,12 +61,13 @@ export const programs = [
     tint: 'var(--navy)',
     desc: 'Apoio a jovens talentos para que origem nenhuma seja obstáculo à carreira científica.',
     link: false,
+    imagem: '',
   },
 ]
 
 export const featuredCourses = [
-  { title: 'Introdução à Física Moderna', modules: '6 módulos · certificado', icon: 'ph-monitor-play' },
-  { title: 'Genética no dia a dia', modules: '4 módulos · certificado', icon: 'ph-dna' },
+  { title: 'Introdução à Física Moderna', modules: '6 módulos · certificado', icon: 'ph-monitor-play', imagem: '' },
+  { title: 'Genética no dia a dia', modules: '4 módulos · certificado', icon: 'ph-dna', imagem: '' },
 ]
 
 export const agendaHome = [
@@ -90,12 +99,12 @@ export const docs = [
 ]
 
 export const courses = [
-  { title: 'Introdução à Física Moderna', tag: 'Ensino médio', modules: '6 módulos', icon: 'ph-atom', tint: 'var(--teal)' },
-  { title: 'Genética no dia a dia', tag: 'Ciência aberta', modules: '4 módulos', icon: 'ph-dna', tint: 'var(--teal-accessible)' },
-  { title: 'Eletromagnetismo para professores', tag: 'Formação docente', modules: '8 módulos', icon: 'ph-lightning', tint: 'var(--navy)' },
-  { title: 'Astronomia observacional', tag: 'Entusiastas', modules: '5 módulos', icon: 'ph-planet', tint: 'var(--blue-gray)' },
-  { title: 'Botânica experimental', tag: 'Projeto Plantas', modules: '4 módulos', icon: 'ph-plant', tint: 'var(--teal)' },
-  { title: 'Ciência contra a desinformação', tag: 'Palestra', modules: '1 encontro', icon: 'ph-shield-check', tint: 'var(--teal-accessible)' },
+  { title: 'Introdução à Física Moderna', tag: 'Ensino médio', modules: '6 módulos', icon: 'ph-atom', tint: 'var(--teal)', imagem: '' },
+  { title: 'Genética no dia a dia', tag: 'Ciência aberta', modules: '4 módulos', icon: 'ph-dna', tint: 'var(--teal-accessible)', imagem: '' },
+  { title: 'Eletromagnetismo para professores', tag: 'Formação docente', modules: '8 módulos', icon: 'ph-lightning', tint: 'var(--navy)', imagem: '' },
+  { title: 'Astronomia observacional', tag: 'Entusiastas', modules: '5 módulos', icon: 'ph-planet', tint: 'var(--blue-gray)', imagem: '' },
+  { title: 'Botânica experimental', tag: 'Projeto Plantas', modules: '4 módulos', icon: 'ph-plant', tint: 'var(--teal)', imagem: '' },
+  { title: 'Ciência contra a desinformação', tag: 'Palestra', modules: '1 encontro', icon: 'ph-shield-check', tint: 'var(--teal-accessible)', imagem: '' },
 ]
 
 export const valores = [
@@ -107,26 +116,26 @@ export const valores = [
 ]
 
 export const apoiadores = [
-  { name: 'Alvarez & Marsal' },
-  { name: 'Grupo Bisutti' },
-  { name: 'Casa do Damasco' },
-  { name: 'Grupo Terrá' },
-  { name: 'Casa Vasconcellos' },
-  { name: 'Celta Containers' },
+  { name: 'Alvarez & Marsal', logo: '' },
+  { name: 'Grupo Bisutti', logo: '' },
+  { name: 'Casa do Damasco', logo: '' },
+  { name: 'Grupo Terrá', logo: '' },
+  { name: 'Casa Vasconcellos', logo: '' },
+  { name: 'Celta Containers', logo: '' },
 ]
 
 export const parceiros = [
-  { name: 'Descomplica' },
-  { name: 'Finocchio & Ustra' },
-  { name: 'Overall Digital Agency' },
-  { name: 'Lúdica Filmes' },
-  { name: 'Instituto Principia' },
+  { name: 'Descomplica', logo: '' },
+  { name: 'Finocchio & Ustra', logo: '' },
+  { name: 'Overall Digital Agency', logo: '' },
+  { name: 'Lúdica Filmes', logo: '' },
+  { name: 'Instituto Principia', logo: '' },
 ]
 
 export const recentes = [
-  { date: 'Jul 2026', tag: 'Programa Lúmina', title: 'Encontro Lúmina reúne estudantes da rede pública', excerpt: 'Uma tarde de física moderna, experimentos e conversa direta com cientistas do Instituto.' },
-  { date: 'Jul 2026', tag: 'Instituto', title: 'Equipe IEFC planeja o segundo semestre', excerpt: 'Novos programas, parcerias e a expansão das atividades para mais cidades.' },
-  { date: 'Jun 2026', tag: 'Pesquisa', title: 'Projeto Eletromagnetismo avança em nova etapa', excerpt: 'Pesquisa em ensino de física moderna ganha novos experimentos e material didático.' },
+  { date: 'Jul 2026', tag: 'Programa Lúmina', title: 'Encontro Lúmina reúne estudantes da rede pública', excerpt: 'Uma tarde de física moderna, experimentos e conversa direta com cientistas do Instituto.', imagem: '' },
+  { date: 'Jul 2026', tag: 'Instituto', title: 'Equipe IEFC planeja o segundo semestre', excerpt: 'Novos programas, parcerias e a expansão das atividades para mais cidades.', imagem: '' },
+  { date: 'Jun 2026', tag: 'Pesquisa', title: 'Projeto Eletromagnetismo avança em nova etapa', excerpt: 'Pesquisa em ensino de física moderna ganha novos experimentos e material didático.', imagem: '' },
 ]
 
 export const depoimentos = [
@@ -136,7 +145,74 @@ export const depoimentos = [
 ]
 
 export const posts = [
-  { title: 'Como a física moderna chega à escola pública', tag: 'Divulgação', excerpt: 'Bastidores dos encontros do programa Lúmina e o que os alunos descobrem.', icon: 'ph-atom', tint: 'var(--teal)' },
-  { title: 'Projeto Plantas: Ciência no jardim', tag: 'Pesquisa', excerpt: 'Botânica experimental como porta de entrada para o método científico.', icon: 'ph-plant', tint: 'var(--teal-accessible)' },
-  { title: 'Ciência contra a desinformação', tag: 'Sociedade', excerpt: 'Por que a divulgação científica séria é ferramenta de cidadania.', icon: 'ph-shield-check', tint: 'var(--navy)' },
+  { title: 'Como a física moderna chega à escola pública', tag: 'Divulgação', excerpt: 'Bastidores dos encontros do programa Lúmina e o que os alunos descobrem.', icon: 'ph-atom', tint: 'var(--teal)', imagem: '' },
+  { title: 'Projeto Plantas: Ciência no jardim', tag: 'Pesquisa', excerpt: 'Botânica experimental como porta de entrada para o método científico.', icon: 'ph-plant', tint: 'var(--teal-accessible)', imagem: '' },
+  { title: 'Ciência contra a desinformação', tag: 'Sociedade', excerpt: 'Por que a divulgação científica séria é ferramenta de cidadania.', icon: 'ph-shield-check', tint: 'var(--navy)', imagem: '' },
 ]
+
+export const textosHome = {
+  heroEyebrow: 'Instituto Educacional Futuro da Ciência',
+  heroInicio: 'Mais',
+  heroDestaque: 'LUZ',
+  heroFim: 'sobre a Ciência',
+  heroTexto:
+    'O IEFC é uma organização sem fins lucrativos que reúne cientistas, educadores e empreendedores com o propósito de desenvolver e promover o conhecimento científico para o mundo.',
+  heroBotao: 'Apoie o IEFC',
+  heroImagem: '',
+  statsLegenda: 'Números de impacto · atualizados via Power BI · há 2 h',
+  programasEyebrow: 'Nossos programas',
+  programasTitulo: 'Onde a Ciência acontece',
+  programasSaibaMais: 'Saiba mais',
+  cursosEyebrow: 'Plataforma de cursos',
+  cursosTitulo: 'Cursos e palestras',
+  cursosTexto: 'Catálogo aberto, inscrição e certificação — tudo em um só lugar.',
+  cursosBotao: 'Ver catálogo',
+  agendaEyebrow: 'Agenda',
+  agendaTitulo: 'Próximas atividades',
+  apoieTitulo: 'Apoie quem acende a LUZ da Ciência no Brasil',
+  apoieTexto:
+    'Em 2025, cada R$1 investido no IEFC impactou diretamente 3 estudantes com Ciência de qualidade na escola pública.',
+  apoieBotao: 'Quero apoiar',
+  apoieNumero: '1:3',
+  apoieNumeroLegenda: 'real por estudante',
+}
+
+export const textosQuemSomos = {
+  eyebrow: 'Quem somos',
+  titulo: 'Cientistas, educadores e empreendedores pela Ciência',
+  lead: 'Conheça a missão, os valores e as pessoas e organizações que tornam o IEFC possível.',
+  bannerImagem: '',
+  abaMissao: 'Missão e valores',
+  abaEquipe: 'Equipe',
+  abaParceiros: 'Parceiros',
+  apoiadoresTitulo: 'Apoiadores',
+  apoiadoresVazio: 'Nenhum apoiador cadastrado ainda.',
+  parceirosTitulo: 'Parceiros institucionais',
+}
+
+export const titulosPaginas = {
+  oQueFazemos: {
+    eyebrow: 'O que fazemos',
+    titulo: 'Programas que levam Ciência a mais gente',
+    lead: 'Lúmina, Vérita, Ânima e Bolsas — cada um com um jeito próprio de aproximar a Ciência da sociedade.',
+    imagem: '',
+  },
+  blog: {
+    eyebrow: 'Blog / Notícias',
+    titulo: 'Bastidores da Ciência no IEFC',
+    lead: 'Histórias, pesquisas e novidades dos programas e projetos do Instituto.',
+    imagem: '',
+  },
+  transparencia: {
+    eyebrow: 'Transparência',
+    titulo: 'Prestação de contas clara, para todo real investido',
+    lead: 'Documentos institucionais, resultados de auditoria e a lista de quem torna o IEFC possível.',
+    imagem: '',
+  },
+  apoie: {
+    eyebrow: 'Apoie o IEFC',
+    titulo: 'Apoie quem acende a LUZ da Ciência no Brasil',
+    lead: 'Em 2025, cada R$1 investido no IEFC impactou diretamente 3 estudantes com Ciência de qualidade na escola pública.',
+    imagem: '',
+  },
+}

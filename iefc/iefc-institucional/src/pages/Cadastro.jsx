@@ -3,6 +3,8 @@ import { NavLink, useNavigate } from 'react-router-dom'
 import Button from '../components/Button'
 import Layout from '../components/Layout'
 import { useAuth } from '../contexts/AuthContext'
+import { useConteudo } from '../contexts/ConteudoContext'
+import { identidade as identidadePadrao } from '../data/siteData'
 
 const TIPOS = [
   {
@@ -22,6 +24,7 @@ const TIPOS = [
 export default function Cadastro() {
   const navigate = useNavigate()
   const { cadastrarAluno, cadastrarColaborador } = useAuth()
+  const identidade = useConteudo('identidade', identidadePadrao)
 
   const [form, setForm] = useState({
     nome: '',
@@ -74,7 +77,7 @@ export default function Cadastro() {
         <div className="w-full max-w-[460px]">
           <div className="bg-cream rounded-lg2 p-8">
             <NavLink to="/">
-              <img src="/iefc-azul.svg" alt="IEFC" className="h-8 w-auto" />
+              <img src={identidade.logoPrincipal || '/iefc-azul.svg'} alt="IEFC" className="h-8 w-auto" />
             </NavLink>
 
             <h1 className="font-display font-bold text-navy text-xl mt-6 mb-1">Criar conta</h1>
