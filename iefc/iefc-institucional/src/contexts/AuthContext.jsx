@@ -9,6 +9,17 @@ const CHAVE_SESSAO = 'iefc:sessao'
 const ANTECEDENCIA_AVISO_MS = 60_000
 
 const AuthContext = createContext(null)
+let perfilEmVoo = { token: null, promise: null }
+
+function usuarioFallbackDoToken(tokenAtual) {
+  const claims = decodeJwt(tokenAtual)
+  if (!claims?.sub) return null
+  const roles = String(claims.scope || '')
+    .split(/\s+/)
+    .map((r) => r.replace(/^ROLE_/, ''))
+    .filter(Boolean)
+  return { id: Number(claims.sub) || claims.sub, roles }
+}
 
 function lerSessaoSalva() {
   try {
@@ -80,7 +91,19 @@ export function AuthProvider({ children }) {
   const carregarPerfil = useCallback(async (tokenAtual) => {
     const claims = decodeJwt(tokenAtual)
     if (!claims?.sub) throw new ApiError('Sessão inválida.', { status: 401 })
-    const perfil = await authApi.buscarUsuarioPorId(claims.sub)
+
+    if (perfilEmVoo.token !== tokenAtual || !perfilEmVoo.promise) {
+      perfilEmVoo = {
+        token: tokenAtual,
+        promise: authApi.buscarUsuarioPorId(claims.sub).finally(() => {
+          if (perfilEmVoo.token === tokenAtual) {
+            perfilEmVoo = { token: null, promise: null }
+          }
+        }),
+      }
+    }
+
+    const perfil = await perfilEmVoo.promise
     setUsuario(perfil)
     return perfil
   }, [])
@@ -95,7 +118,18 @@ export function AuthProvider({ children }) {
     setToken(sessao.token)
     agendarExpiracao(sessao.expiraEm)
     carregarPerfil(sessao.token)
-      .catch(() => limparSessao())
+      .catch((erro) => {
+        if (erro?.status === 401) {
+          limparSessao()
+          return
+        }
+        const fallback = usuarioFallbackDoToken(sessao.token)
+        if (fallback) {
+          setUsuario(fallback)
+        } else {
+          limparSessao()
+        }
+      })
       .finally(() => setCarregando(false))
   }, [])
 
@@ -113,7 +147,13 @@ export function AuthProvider({ children }) {
       try {
         const resposta = await authApi.login(email, senha)
         salvarSessao(resposta.token, resposta.expiraEm)
-        await carregarPerfil(resposta.token)
+        try {
+          await carregarPerfil(resposta.token)
+        } catch (erroPerfil) {
+          const fallback = erroPerfil?.status !== 401 ? usuarioFallbackDoToken(resposta.token) : null
+          if (!fallback) throw erroPerfil
+          setUsuario(fallback)
+        }
         return { ok: true }
       } catch (erro) {
         limparSessao()

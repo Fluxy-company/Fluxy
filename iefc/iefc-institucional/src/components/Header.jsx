@@ -1,21 +1,30 @@
 import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
-import { navLinks } from '../data/siteData'
+import { navLinks as navLinksPadrao, identidade as identidadePadrao } from '../data/siteData'
+import { useConteudo } from '../contexts/ConteudoContext'
 import { useAuth } from '../contexts/AuthContext'
 
 export default function Header() {
+  const navLinks = useConteudo('navLinks', navLinksPadrao)
+  const identidade = useConteudo('identidade', identidadePadrao)
   const [menuOpen, setMenuOpen] = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  const { estaLogado, usuario, ehAdmin, sair } = useAuth()
+  const { estaLogado, usuario, ehAdmin, podeGerir, sair } = useAuth()
   const navigate = useNavigate()
 
   const itensMenu = [
     { to: '/perfil', label: 'Meu perfil', icone: 'ph-light ph-user-circle' },
     { to: '/meus-cursos', label: 'Meus cursos', icone: 'ph-light ph-books' },
+    ...(podeGerir
+      ? [
+          { to: '/painel/calendario', label: 'Calendário de eventos', icone: 'ph-light ph-calendar-dots' },
+        ]
+      : []),
     ...(ehAdmin
       ? [
           { to: '/painel/colaboradores/pendentes', label: 'Painel de colaboradores', icone: 'ph-light ph-users' },
           { to: '/painel/administradores', label: 'Cadastro de admins', icone: 'ph-light ph-shield-star' },
+          { to: '/painel/site', label: 'Edição do site', icone: 'ph-light ph-pencil-simple-line' },
         ]
       : []),
   ]
@@ -34,7 +43,11 @@ export default function Header() {
     <>
       <header className="flex items-center justify-between gap-6 px-6 md:px-10 py-3.5 bg-cream/90 backdrop-blur-md border-b border-border-warm sticky top-0 z-[100]">
         <NavLink to="/" className="shrink-0" onClick={() => setMenuOpen(false)}>
-          <img src="/iefc-azul.svg" alt="IEFC" className="h-6 md:h-[36px] w-auto cursor-pointer" />
+          <img
+            src={identidade.logoPrincipal || '/iefc-azul.svg'}
+            alt="IEFC"
+            className="h-6 md:h-[36px] w-auto cursor-pointer"
+          />
         </NavLink>
 
         <nav className="hidden lg:flex flex-1 justify-center gap-5 xl:gap-7 whitespace-nowrap font-label text-[12px] tracking-[0.1em] uppercase font-medium">

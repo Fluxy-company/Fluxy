@@ -3,7 +3,8 @@ import Layout from '../components/Layout'
 import PageHeader from '../components/PageHeader'
 import Tabs from '../components/ui/Tabs'
 import EmptyState from '../components/ui/EmptyState'
-import { posts } from '../data/siteData'
+import { posts as postsPadrao, titulosPaginas as titulosPaginasPadrao } from '../data/siteData'
+import { useConteudo } from '../contexts/ConteudoContext'
 
 const ABAS = [
   { valor: 'todos', titulo: 'Todos' },
@@ -13,6 +14,14 @@ const ABAS = [
 function CardPost({ post }) {
   return (
     <div className="border border-border rounded-lg2 p-6 lift">
+      {post.imagem && (
+        <img
+          src={post.imagem}
+          alt={post.title}
+          className="w-full h-40 object-cover rounded-md2 mb-4 border border-border"
+          loading="lazy"
+        />
+      )}
       <i className={`ph-light ${post.icon} text-[22px]`} style={{ color: post.tint }} />
       <span className="block font-label text-[10px] tracking-[0.1em] uppercase text-teal-accessible mt-3 mb-1.5">
         {post.tag}
@@ -24,6 +33,8 @@ function CardPost({ post }) {
 }
 
 export default function Blog() {
+  const cab = useConteudo('titulosPaginas', titulosPaginasPadrao).blog
+  const posts = useConteudo('posts', postsPadrao)
   const [searchParams, setSearchParams] = useSearchParams()
   const aba = ABAS.some((a) => a.valor === searchParams.get('aba')) ? searchParams.get('aba') : 'todos'
 
@@ -36,9 +47,10 @@ export default function Blog() {
   return (
     <Layout>
       <PageHeader
-        eyebrow="Blog / Notícias"
-        title="Bastidores da Ciência no IEFC"
-        lead="Histórias, pesquisas e novidades dos programas e projetos do Instituto."
+        eyebrow={cab.eyebrow}
+        title={cab.titulo}
+        lead={cab.lead}
+        imagemFundo={cab.imagem}
       />
 
       <section className="px-6 md:px-10 py-14">

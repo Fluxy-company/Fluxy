@@ -41,6 +41,20 @@ export default function FaixaAcessoRapido({ ehAdmin }) {
               </span>
             </NavLink>
           )}
+          <NavLink to="/painel/calendario" className={ITEM_CLS}>
+            <i className="ph-light ph-calendar-dots text-amber-soft text-[22px]" />
+            <span className="font-label text-[12px] tracking-[0.06em] uppercase text-white">
+              Calendário de eventos
+            </span>
+          </NavLink>
+          {ehAdmin && (
+            <NavLink to="/transparencia" className={ITEM_CLS}>
+              <i className="ph-light ph-files text-amber-soft text-[22px]" />
+              <span className="font-label text-[12px] tracking-[0.06em] uppercase text-white">
+                Documentos (Transparência)
+              </span>
+            </NavLink>
+          )}
         </div>
       </div>
     </section>

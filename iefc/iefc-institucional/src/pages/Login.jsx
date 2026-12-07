@@ -3,11 +3,14 @@ import { NavLink, useNavigate, useSearchParams } from 'react-router-dom'
 import Button from '../components/Button'
 import Layout from '../components/Layout'
 import { useAuth } from '../contexts/AuthContext'
+import { useConteudo } from '../contexts/ConteudoContext'
+import { identidade as identidadePadrao } from '../data/siteData'
 
 export default function Login() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const { login } = useAuth()
+  const identidade = useConteudo('identidade', identidadePadrao)
 
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
@@ -41,7 +44,7 @@ export default function Login() {
         <div className="w-full max-w-[400px]">
           <div className="bg-cream rounded-lg2 p-8">
             <NavLink to="/">
-              <img src="/iefc-azul.svg" alt="IEFC" className="h-8 w-auto" />
+              <img src={identidade.logoPrincipal || '/iefc-azul.svg'} alt="IEFC" className="h-8 w-auto" />
             </NavLink>
 
             <h1 className="font-display font-bold text-navy text-xl mt-6 mb-1">Entrar</h1>

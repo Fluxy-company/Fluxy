@@ -174,6 +174,18 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
 
+    @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
+    public ResponseEntity<ExceptionResponse> handleUploadMuitoGrande(
+            org.springframework.web.multipart.MaxUploadSizeExceededException ex,
+            WebRequest request) {
+        ExceptionResponse response = new ExceptionResponse(
+                new Date(),
+                "Arquivo Muito Grande",
+                "O arquivo excede o tamanho máximo permitido."
+        );
+        return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE).body(response);
+    }
+
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ExceptionResponse> handleIllegalArgument(
             IllegalArgumentException ex,

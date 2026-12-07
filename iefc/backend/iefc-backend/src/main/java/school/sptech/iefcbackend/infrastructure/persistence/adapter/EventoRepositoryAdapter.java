@@ -44,6 +44,21 @@ public class EventoRepositoryAdapter implements EventoRepositoryPort {
     }
 
     @Override
+    public List<Eventos> findAllOrdered() {
+        return jpaRepository.findAllByOrderByDataAscHoraInicioAsc();
+    }
+
+    @Override
+    public List<Eventos> findByPeriodo(LocalDate inicio, LocalDate fim) {
+        return jpaRepository.findByPeriodo(inicio, fim);
+    }
+
+    @Override
+    public List<Eventos> findPublicos(Eventos.StatusEventos statusExcluido) {
+        return jpaRepository.findByPublicoTrueAndStatusNotOrderByDataAscHoraInicioAsc(statusExcluido);
+    }
+
+    @Override
     public void delete(Eventos evento) {
         jpaRepository.delete(evento);
     }

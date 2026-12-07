@@ -3,15 +3,20 @@ import Layout from '../components/Layout'
 import PageHeader from '../components/PageHeader'
 import Tabs from '../components/ui/Tabs'
 import EmptyState from '../components/ui/EmptyState'
-import { valores, equipe, parceiros, apoiadores } from '../data/siteData'
-
-const ABAS = [
-  { valor: 'missao', titulo: 'Missão e valores' },
-  { valor: 'equipe', titulo: 'Equipe' },
-  { valor: 'parceiros', titulo: 'Parceiros' },
-]
+import { valores as valoresPadrao, equipe as equipePadrao, parceiros as parceirosPadrao, apoiadores as apoiadoresPadrao, textosQuemSomos as textosQuemSomosPadrao } from '../data/siteData'
+import { useConteudo } from '../contexts/ConteudoContext'
 
 export default function QuemSomos() {
+  const valores = useConteudo('valores', valoresPadrao)
+  const equipe = useConteudo('equipe', equipePadrao)
+  const parceiros = useConteudo('parceiros', parceirosPadrao)
+  const apoiadores = useConteudo('apoiadores', apoiadoresPadrao)
+  const t = useConteudo('textosQuemSomos', textosQuemSomosPadrao)
+  const ABAS = [
+    { valor: 'missao', titulo: t.abaMissao },
+    { valor: 'equipe', titulo: t.abaEquipe },
+    { valor: 'parceiros', titulo: t.abaParceiros },
+  ]
   const [searchParams, setSearchParams] = useSearchParams()
   const aba = ABAS.some((a) => a.valor === searchParams.get('aba')) ? searchParams.get('aba') : 'missao'
 
@@ -22,9 +27,10 @@ export default function QuemSomos() {
   return (
     <Layout>
       <PageHeader
-        eyebrow="Quem somos"
-        title="Cientistas, educadores e empreendedores pela Ciência"
-        lead="Conheça a missão, os valores e as pessoas e organizações que tornam o IEFC possível."
+        eyebrow={t.eyebrow}
+        title={t.titulo}
+        lead={t.lead}
+        imagemFundo={t.bannerImagem}
       />
 
       <section className="px-6 md:px-10 py-14">
@@ -49,7 +55,6 @@ export default function QuemSomos() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {equipe.map((pessoa) => (
                 <div key={pessoa.nome} className="border border-border rounded-lg2 p-6 text-center">
-                                    
                   <div className="w-24 h-24 rounded-full mx-auto mb-4 overflow-hidden bg-ice">
                     {pessoa.foto ? (
                       <img
@@ -78,17 +83,20 @@ export default function QuemSomos() {
             <div className="space-y-10">
               <div>
                 <h3 className="font-label text-[11px] tracking-[0.14em] uppercase text-ink-caption mb-4">
-                  Apoiadores
+                  {t.apoiadoresTitulo}
                 </h3>
                 {apoiadores.length === 0 ? (
-                  <EmptyState titulo="Nenhum apoiador cadastrado ainda." />
+                  <EmptyState titulo={t.apoiadoresVazio} />
                 ) : (
                   <div className="flex flex-wrap gap-3">
                     {apoiadores.map((a) => (
                       <span
                         key={a.name}
-                        className="border border-border rounded-md2 px-4 py-2 text-[13px] text-ink-soft"
+                        className="border border-border rounded-md2 px-4 py-2 text-[13px] text-ink-soft inline-flex items-center gap-2.5 bg-white"
                       >
+                        {a.logo && (
+                          <img src={a.logo} alt="" className="h-6 w-auto object-contain" loading="lazy" />
+                        )}
                         {a.name}
                       </span>
                     ))}
@@ -97,14 +105,17 @@ export default function QuemSomos() {
               </div>
               <div>
                 <h3 className="font-label text-[11px] tracking-[0.14em] uppercase text-ink-caption mb-4">
-                  Parceiros institucionais
+                  {t.parceirosTitulo}
                 </h3>
                 <div className="flex flex-wrap gap-3">
                   {parceiros.map((p) => (
                     <span
                       key={p.name}
-                      className="border border-border rounded-md2 px-4 py-2 text-[13px] text-ink-soft"
+                      className="border border-border rounded-md2 px-4 py-2 text-[13px] text-ink-soft inline-flex items-center gap-2.5 bg-white"
                     >
+                      {p.logo && (
+                        <img src={p.logo} alt="" className="h-6 w-auto object-contain" loading="lazy" />
+                      )}
                       {p.name}
                     </span>
                   ))}

@@ -2,18 +2,22 @@ import { useState } from 'react'
 import Layout from '../components/Layout'
 import PageHeader from '../components/PageHeader'
 import Eyebrow from '../components/Eyebrow'
+import { titulosPaginas as titulosPaginasPadrao } from '../data/siteData'
+import { useConteudo } from '../contexts/ConteudoContext'
 
 const valores = ['R$ 30', 'R$ 60', 'R$ 100', 'R$ 250']
 
 export default function Apoie() {
+  const cab = useConteudo('titulosPaginas', titulosPaginasPadrao).apoie
   const [selected, setSelected] = useState(valores[1])
 
   return (
     <Layout>
       <PageHeader
-        eyebrow="Apoie o IEFC"
-        title="Apoie quem acende a LUZ da Ciência no Brasil"
-        lead="Em 2025, cada R$1 investido no IEFC impactou diretamente 3 estudantes com Ciência de qualidade na escola pública."
+        eyebrow={cab.eyebrow}
+        title={cab.titulo}
+        lead={cab.lead}
+        imagemFundo={cab.imagem}
       />
 
       <section className="px-6 md:px-10 py-16 bg-white">

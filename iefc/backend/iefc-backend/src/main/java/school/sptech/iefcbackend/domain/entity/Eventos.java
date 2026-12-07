@@ -3,6 +3,7 @@ package school.sptech.iefcbackend.domain.entity;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 
 @Entity(name = "tb_eventos")
@@ -30,6 +31,24 @@ public class Eventos {
         ATIVO, FECHADO, CANCELADO, EM_ANALISE
     }
 
+    @Column
+    private LocalDate dataFim;
+
+    @Column
+    private LocalTime horaInicio;
+
+    @Column
+    private LocalTime horaFim;
+
+    @Column(name = "local_evento", length = 120)
+    private String local;
+
+    @Column(length = 60)
+    private String categoria;
+
+    @Column
+    private Boolean publico;
+
     @ManyToOne
     @JoinColumn(name = "empresa_id")
     private Empresa empresa;
@@ -41,6 +60,54 @@ public class Eventos {
             inverseJoinColumns = @JoinColumn(name = "idUsuario")
     )
     private List<Usuario> usuarios;
+
+    public LocalDate getDataFim() {
+        return dataFim;
+    }
+
+    public void setDataFim(LocalDate dataFim) {
+        this.dataFim = dataFim;
+    }
+
+    public LocalTime getHoraInicio() {
+        return horaInicio;
+    }
+
+    public void setHoraInicio(LocalTime horaInicio) {
+        this.horaInicio = horaInicio;
+    }
+
+    public LocalTime getHoraFim() {
+        return horaFim;
+    }
+
+    public void setHoraFim(LocalTime horaFim) {
+        this.horaFim = horaFim;
+    }
+
+    public String getLocal() {
+        return local;
+    }
+
+    public void setLocal(String local) {
+        this.local = local;
+    }
+
+    public String getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(String categoria) {
+        this.categoria = categoria;
+    }
+
+    public Boolean getPublico() {
+        return publico;
+    }
+
+    public void setPublico(Boolean publico) {
+        this.publico = publico;
+    }
 
     public Eventos() {
     }

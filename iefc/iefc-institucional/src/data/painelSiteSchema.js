@@ -1,0 +1,445 @@
+export const PALETA_CORES_IEFC = [
+  { valor: 'var(--teal)', nome: 'Verde Água', hex: '#1C9291' },
+  { valor: 'var(--teal-accessible)', nome: 'Verde Escuro', hex: '#0D7373' },
+  { valor: 'var(--navy)', nome: 'Azul Marinho', hex: '#023C5A' },
+  { valor: 'var(--blue-gray)', nome: 'Azul Acinzentado', hex: '#7597A0' },
+  { valor: 'var(--amber)', nome: 'Âmbar', hex: '#F19A03' },
+  { valor: 'var(--ink-caption)', nome: 'Cinza Neutro', hex: '#777777' },
+]
+
+export const ICONES_IEFC = [
+  { valor: 'ph-flask', nome: 'Ciência / Frasco' },
+  { valor: 'ph-atom', nome: 'Átomo / Física' },
+  { valor: 'ph-dna', nome: 'DNA / Biologia' },
+  { valor: 'ph-plant', nome: 'Planta / Botânica' },
+  { valor: 'ph-planet', nome: 'Planeta / Astronomia' },
+  { valor: 'ph-lightning', nome: 'Energia / Eletricidade' },
+  { valor: 'ph-student', nome: 'Estudante' },
+  { valor: 'ph-chalkboard-teacher', nome: 'Professor / Aula' },
+  { valor: 'ph-graduation-cap', nome: 'Formatura / Bolsas' },
+  { valor: 'ph-monitor-play', nome: 'Curso Online / Vídeo' },
+  { valor: 'ph-sparkle', nome: 'Destaque / Inovação' },
+  { valor: 'ph-map-pin', nome: 'Localização / Cidades' },
+  { valor: 'ph-users-three', nome: 'Comunidade / Grupo' },
+  { valor: 'ph-scales', nome: 'Equidade / Justiça' },
+  { valor: 'ph-hand-heart', nome: 'Cuidado / Apoio' },
+  { valor: 'ph-eye', nome: 'Transparência' },
+  { valor: 'ph-shield-check', nome: 'Confiança / Segurança' },
+  { valor: 'ph-book-open', nome: 'Livro / Leitura' },
+  { valor: 'ph-calendar-blank', nome: 'Agenda / Evento' },
+  { valor: 'ph-microphone-stage', nome: 'Palestra' },
+  { valor: 'ph-trophy', nome: 'Conquista' },
+  { valor: 'ph-lightbulb', nome: 'Ideia / Conhecimento' },
+]
+
+export const DESTINOS_SITE = [
+  { valor: '/', nome: 'Página Inicial' },
+  { valor: '/quem-somos', nome: 'Quem Somos' },
+  { valor: '/o-que-fazemos', nome: 'O que fazemos' },
+  { valor: '/cursos', nome: 'Cursos' },
+  { valor: '/transparencia', nome: 'Transparência' },
+  { valor: '/blog', nome: 'Blog / Notícias' },
+  { valor: '/contato', nome: 'Contato' },
+  { valor: '/apoie', nome: 'Apoie o IEFC' },
+]
+
+export function resolverHexCor(valor) {
+  const encontrada = PALETA_CORES_IEFC.find((c) => c.valor === valor)
+  if (encontrada) return encontrada.hex
+  if (typeof valor === 'string' && /^#[0-9a-fA-F]{6}$/.test(valor)) return valor
+  return '#1C9291'
+}
+
+export function gerarSlug(texto) {
+  return String(texto || 'item')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || `item-${Date.now()}`
+}
+
+export const ABAS_PAINEL_SITE = [
+  {
+    id: 'identidade',
+    titulo: 'Identidade e Logos',
+    blocos: [
+      {
+        id: 'identidade',
+        chave: 'identidade',
+        titulo: 'Logotipos do site',
+        descricao: 'Logos exibidos no menu superior, nas telas de entrada e no rodapé.',
+        tipo: 'objeto',
+        campos: [
+          {
+            nome: 'logoPrincipal',
+            label: 'Logo principal (topo e login)',
+            tipo: 'imagem',
+            ajuda: 'Aparece sobre fundo claro. Prefira PNG com fundo transparente.',
+            dicaLogo: true,
+          },
+          {
+            nome: 'logoRodape',
+            label: 'Logo do rodapé',
+            tipo: 'imagem',
+            ajuda: 'Aparece sobre fundo azul escuro no final das páginas. Prefira PNG branco com fundo transparente.',
+            fundoEscuro: true,
+            dicaLogo: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'home',
+    titulo: 'Página Inicial',
+    blocos: [
+      {
+        id: 'textosHome',
+        chave: 'textosHome',
+        titulo: 'Textos e banner da Home',
+        descricao: 'Textos principais do topo, títulos de seção e bloco de apoio na página inicial.',
+        tipo: 'objeto',
+        campos: [
+          { nome: 'heroImagem', label: 'Imagem de fundo do topo (opcional)', tipo: 'imagem', larguraTotal: true },
+          { nome: 'heroEyebrow', label: 'Subtítulo acima do título principal', tipo: 'texto' },
+          { nome: 'heroInicio', label: 'Início da frase principal', tipo: 'texto' },
+          { nome: 'heroDestaque', label: 'Palavra em destaque (dourada)', tipo: 'texto' },
+          { nome: 'heroFim', label: 'Final da frase principal', tipo: 'texto' },
+          { nome: 'heroTexto', label: 'Texto de apresentação do topo', tipo: 'textoLongo', larguraTotal: true },
+          { nome: 'heroBotao', label: 'Texto do botão principal', tipo: 'texto' },
+          { nome: 'statsLegenda', label: 'Legenda dos números de impacto', tipo: 'texto' },
+          { nome: 'programasEyebrow', label: 'Etiqueta da seção de programas', tipo: 'texto' },
+          { nome: 'programasTitulo', label: 'Título da seção de programas', tipo: 'texto' },
+          { nome: 'programasSaibaMais', label: 'Texto do link "Saiba mais"', tipo: 'texto' },
+          { nome: 'cursosEyebrow', label: 'Etiqueta da seção de cursos', tipo: 'texto' },
+          { nome: 'cursosTitulo', label: 'Título da seção de cursos', tipo: 'texto' },
+          { nome: 'cursosBotao', label: 'Texto do botão de cursos', tipo: 'texto' },
+          { nome: 'cursosTexto', label: 'Descrição da seção de cursos', tipo: 'textoLongo', larguraTotal: true },
+          { nome: 'agendaEyebrow', label: 'Etiqueta da seção de agenda', tipo: 'texto' },
+          { nome: 'agendaTitulo', label: 'Título da seção de agenda', tipo: 'texto' },
+          { nome: 'apoieTitulo', label: 'Título do bloco de apoio', tipo: 'texto' },
+          { nome: 'apoieBotao', label: 'Texto do botão de apoio', tipo: 'texto' },
+          { nome: 'apoieTexto', label: 'Texto explicativo do apoio', tipo: 'textoLongo', larguraTotal: true },
+          { nome: 'apoieNumero', label: 'Número em destaque (ex.: 1:3)', tipo: 'texto' },
+          { nome: 'apoieNumeroLegenda', label: 'Legenda abaixo do número', tipo: 'texto' },
+        ],
+      },
+      {
+        id: 'stats',
+        chave: 'stats',
+        titulo: 'Números de impacto',
+        descricao: 'Cartões com indicadores numéricos exibidos logo abaixo do topo da Home.',
+        tipo: 'lista',
+        tituloItem: (item, i) => item.label || `Indicador ${i + 1}`,
+        campos: [
+          { nome: 'label', label: 'Descrição do indicador', tipo: 'texto' },
+          { nome: 'target', label: 'Valor numérico', tipo: 'numero' },
+          { nome: 'icon', label: 'Ícone', tipo: 'icone', larguraTotal: true },
+        ],
+      },
+      {
+        id: 'featuredCourses',
+        chave: 'featuredCourses',
+        titulo: 'Cursos em destaque na Home',
+        descricao: 'Cartões resumidos no bloco de cursos da página inicial.',
+        tipo: 'lista',
+        tituloItem: (item, i) => item.title || `Curso em destaque ${i + 1}`,
+        campos: [
+          { nome: 'title', label: 'Nome do curso', tipo: 'texto' },
+          { nome: 'modules', label: 'Resumo (ex.: 6 módulos · certificado)', tipo: 'texto' },
+          { nome: 'imagem', label: 'Miniatura do curso (opcional)', tipo: 'imagem', larguraTotal: true },
+          { nome: 'icon', label: 'Ícone (usado se não houver imagem)', tipo: 'icone', larguraTotal: true },
+        ],
+      },
+      {
+        id: 'agendaHome',
+        chave: 'agendaHome',
+        titulo: 'Agenda alternativa da Home',
+        descricao: 'Exibida na Home apenas quando não há eventos públicos cadastrados no Calendário.',
+        aviso: 'Quando houver eventos marcados como "Público" no Calendário de eventos, eles aparecem automaticamente na Home no lugar desta lista.',
+        tipo: 'lista',
+        tituloItem: (item, i) => item.title || `Atividade ${i + 1}`,
+        campos: [
+          { nome: 'day', label: 'Dia (ex.: 18)', tipo: 'texto' },
+          { nome: 'month', label: 'Mês abreviado (ex.: JUL)', tipo: 'texto' },
+          { nome: 'type', label: 'Formato / Local', tipo: 'texto' },
+          { nome: 'title', label: 'Título da atividade', tipo: 'texto' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'quemSomos',
+    titulo: 'Quem Somos',
+    blocos: [
+      {
+        id: 'textosQuemSomos',
+        chave: 'textosQuemSomos',
+        titulo: 'Cabeçalho e títulos de Quem Somos',
+        descricao: 'Banner e títulos principais da página Quem Somos.',
+        tipo: 'objeto',
+        campos: [
+          { nome: 'bannerImagem', label: 'Imagem de fundo do cabeçalho (opcional)', tipo: 'imagem', larguraTotal: true },
+          { nome: 'eyebrow', label: 'Etiqueta superior', tipo: 'texto' },
+          { nome: 'titulo', label: 'Título principal', tipo: 'texto' },
+          { nome: 'lead', label: 'Texto de introdução', tipo: 'textoLongo', larguraTotal: true },
+          { nome: 'abaMissao', label: 'Nome da aba Missão', tipo: 'texto' },
+          { nome: 'abaEquipe', label: 'Nome da aba Equipe', tipo: 'texto' },
+          { nome: 'abaParceiros', label: 'Nome da aba Parceiros', tipo: 'texto' },
+          { nome: 'apoiadoresTitulo', label: 'Título da seção de apoiadores', tipo: 'texto' },
+          { nome: 'apoiadoresVazio', label: 'Texto quando não há apoiadores', tipo: 'texto' },
+          { nome: 'parceirosTitulo', label: 'Título da seção de parceiros', tipo: 'texto' },
+        ],
+      },
+      {
+        id: 'valores',
+        chave: 'valores',
+        titulo: 'Missão e valores',
+        descricao: 'Cartões exibidos na aba Missão e valores.',
+        tipo: 'lista',
+        tituloItem: (item, i) => item.title || `Valor ${i + 1}`,
+        campos: [
+          { nome: 'title', label: 'Título do valor', tipo: 'texto' },
+          { nome: 'icon', label: 'Ícone', tipo: 'icone', larguraTotal: true },
+          { nome: 'desc', label: 'Descrição', tipo: 'textoLongo', larguraTotal: true },
+        ],
+      },
+      {
+        id: 'equipe',
+        chave: 'equipe',
+        titulo: 'Integrantes da equipe',
+        descricao: 'Pessoas e núcleos exibidos na aba Equipe.',
+        tipo: 'lista',
+        tituloItem: (item, i) => item.nome || `Integrante ${i + 1}`,
+        campos: [
+          { nome: 'nome', label: 'Nome', tipo: 'texto' },
+          { nome: 'papel', label: 'Cargo ou função', tipo: 'texto' },
+          { nome: 'foto', label: 'Foto do integrante', tipo: 'imagem', larguraTotal: true },
+        ],
+      },
+      {
+        id: 'apoiadores',
+        chave: 'apoiadores',
+        titulo: 'Apoiadores',
+        descricao: 'Organizações apoiadoras exibidas em Quem Somos e Transparência.',
+        tipo: 'lista',
+        tituloItem: (item, i) => item.name || `Apoiador ${i + 1}`,
+        campos: [
+          { nome: 'name', label: 'Nome do apoiador', tipo: 'texto' },
+          { nome: 'logo', label: 'Logotipo (opcional)', tipo: 'imagem', larguraTotal: true },
+        ],
+      },
+      {
+        id: 'parceiros',
+        chave: 'parceiros',
+        titulo: 'Parceiros institucionais',
+        descricao: 'Instituições parceiras exibidas em Quem Somos e Transparência.',
+        tipo: 'lista',
+        tituloItem: (item, i) => item.name || `Parceiro ${i + 1}`,
+        campos: [
+          { nome: 'name', label: 'Nome do parceiro', tipo: 'texto' },
+          { nome: 'logo', label: 'Logotipo (opcional)', tipo: 'imagem', larguraTotal: true },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'programas',
+    titulo: 'Programas e Cursos',
+    blocos: [
+      {
+        id: 'titulosOQueFazemos',
+        chave: 'titulosPaginas',
+        subchave: 'oQueFazemos',
+        titulo: 'Cabeçalho de O que fazemos',
+        descricao: 'Banner e título no topo da página O que fazemos.',
+        tipo: 'objeto',
+        campos: [
+          { nome: 'imagem', label: 'Imagem de fundo do cabeçalho (opcional)', tipo: 'imagem', larguraTotal: true },
+          { nome: 'eyebrow', label: 'Etiqueta superior', tipo: 'texto' },
+          { nome: 'titulo', label: 'Título da página', tipo: 'texto' },
+          { nome: 'lead', label: 'Descrição introdutória', tipo: 'textoLongo', larguraTotal: true },
+        ],
+      },
+      {
+        id: 'programs',
+        chave: 'programs',
+        titulo: 'Programas do IEFC',
+        descricao: 'Cartões exibidos na Home e nas abas da página O que fazemos.',
+        tipo: 'lista',
+        tituloItem: (item, i) => item.title || `Programa ${i + 1}`,
+        normalizarNovo: (item) => ({ ...item, slug: item.slug || gerarSlug(item.title || `programa-${Date.now()}`) }),
+        campos: [
+          { nome: 'title', label: 'Nome do programa', tipo: 'texto' },
+          { nome: 'status', label: 'Situação', tipo: 'select', opcoes: ['Aberto', 'Em breve', 'Encerrado'] },
+          { nome: 'desc', label: 'Descrição do programa', tipo: 'textoLongo', larguraTotal: true },
+          { nome: 'imagem', label: 'Imagem do programa (opcional)', tipo: 'imagem', larguraTotal: true },
+          { nome: 'tint', label: 'Cor da faixa do cartão', tipo: 'cor', larguraTotal: true },
+          { nome: 'icon', label: 'Ícone', tipo: 'icone', larguraTotal: true },
+          { nome: 'link', label: 'Mostrar "Saiba mais" na página inicial', tipo: 'booleano', larguraTotal: true },
+        ],
+      },
+      {
+        id: 'courses',
+        chave: 'courses',
+        titulo: 'Lista institucional de cursos',
+        descricao: 'Catálogo de referência usado para exibição institucional.',
+        tipo: 'lista',
+        tituloItem: (item, i) => item.title || `Curso ${i + 1}`,
+        campos: [
+          { nome: 'title', label: 'Nome do curso', tipo: 'texto' },
+          { nome: 'tag', label: 'Público / Categoria', tipo: 'texto' },
+          { nome: 'modules', label: 'Duração / Módulos', tipo: 'texto' },
+          { nome: 'imagem', label: 'Imagem de capa (opcional)', tipo: 'imagem', larguraTotal: true },
+          { nome: 'tint', label: 'Cor de destaque', tipo: 'cor', larguraTotal: true },
+          { nome: 'icon', label: 'Ícone', tipo: 'icone', larguraTotal: true },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'blog',
+    titulo: 'Blog e Depoimentos',
+    blocos: [
+      {
+        id: 'titulosBlog',
+        chave: 'titulosPaginas',
+        subchave: 'blog',
+        titulo: 'Cabeçalho do Blog',
+        descricao: 'Banner e título no topo da página Blog / Notícias.',
+        tipo: 'objeto',
+        campos: [
+          { nome: 'imagem', label: 'Imagem de fundo do cabeçalho (opcional)', tipo: 'imagem', larguraTotal: true },
+          { nome: 'eyebrow', label: 'Etiqueta superior', tipo: 'texto' },
+          { nome: 'titulo', label: 'Título da página', tipo: 'texto' },
+          { nome: 'lead', label: 'Descrição introdutória', tipo: 'textoLongo', larguraTotal: true },
+        ],
+      },
+      {
+        id: 'posts',
+        chave: 'posts',
+        titulo: 'Publicações do Blog',
+        descricao: 'Matérias e artigos exibidos na página Blog / Notícias.',
+        tipo: 'lista',
+        tituloItem: (item, i) => item.title || `Publicação ${i + 1}`,
+        campos: [
+          { nome: 'title', label: 'Título da publicação', tipo: 'texto' },
+          { nome: 'tag', label: 'Categoria', tipo: 'texto' },
+          { nome: 'excerpt', label: 'Resumo da matéria', tipo: 'textoLongo', larguraTotal: true },
+          { nome: 'imagem', label: 'Imagem de capa (opcional)', tipo: 'imagem', larguraTotal: true },
+          { nome: 'tint', label: 'Cor do ícone', tipo: 'cor', larguraTotal: true },
+          { nome: 'icon', label: 'Ícone', tipo: 'icone', larguraTotal: true },
+        ],
+      },
+      {
+        id: 'recentes',
+        chave: 'recentes',
+        titulo: 'Novidades recentes',
+        descricao: 'Lista de atualizações recentes do Instituto.',
+        tipo: 'lista',
+        tituloItem: (item, i) => item.title || `Novidade ${i + 1}`,
+        campos: [
+          { nome: 'date', label: 'Mês e ano (ex.: Jul 2026)', tipo: 'texto' },
+          { nome: 'tag', label: 'Categoria', tipo: 'texto' },
+          { nome: 'title', label: 'Título', tipo: 'texto', larguraTotal: true },
+          { nome: 'excerpt', label: 'Resumo', tipo: 'textoLongo', larguraTotal: true },
+          { nome: 'imagem', label: 'Imagem (opcional)', tipo: 'imagem', larguraTotal: true },
+        ],
+      },
+      {
+        id: 'depoimentos',
+        chave: 'depoimentos',
+        titulo: 'Depoimentos',
+        descricao: 'Relatos de estudantes, professores e apoiadores.',
+        tipo: 'lista',
+        tituloItem: (item, i) => item.name || `Depoimento ${i + 1}`,
+        campos: [
+          { nome: 'name', label: 'Nome da pessoa', tipo: 'texto' },
+          { nome: 'role', label: 'Perfil (ex.: Aluna · rede pública)', tipo: 'texto' },
+          { nome: 'initials', label: 'Iniciais (ex.: MS)', tipo: 'texto' },
+          { nome: 'quote', label: 'Texto do depoimento', tipo: 'textoLongo', larguraTotal: true },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'transparencia',
+    titulo: 'Transparência e Apoie',
+    blocos: [
+      {
+        id: 'titulosTransparencia',
+        chave: 'titulosPaginas',
+        subchave: 'transparencia',
+        titulo: 'Cabeçalho de Transparência',
+        descricao: 'Banner e título exibidos no topo da página Transparência.',
+        tipo: 'objeto',
+        campos: [
+          { nome: 'imagem', label: 'Imagem de fundo do cabeçalho (opcional)', tipo: 'imagem', larguraTotal: true },
+          { nome: 'eyebrow', label: 'Etiqueta superior', tipo: 'texto' },
+          { nome: 'titulo', label: 'Título da página', tipo: 'texto' },
+          { nome: 'lead', label: 'Descrição introdutória', tipo: 'textoLongo', larguraTotal: true },
+        ],
+      },
+      {
+        id: 'docs',
+        chave: 'docs',
+        titulo: 'Documentos institucionais (lista de Governança)',
+        descricao: 'Lista de documentos obrigatórios exibida na página Transparência.',
+        aviso: 'O envio e a exclusão dos arquivos PDF, DOC ou DOCX acontecem diretamente na própria página pública Transparência (visíveis para o administrador logado).',
+        tipo: 'lista',
+        tituloItem: (item, i) => item.name || `Documento ${i + 1}`,
+        campos: [
+          { nome: 'name', label: 'Nome do documento', tipo: 'texto', larguraTotal: true },
+        ],
+      },
+      {
+        id: 'titulosApoie',
+        chave: 'titulosPaginas',
+        subchave: 'apoie',
+        titulo: 'Cabeçalho da página Apoie',
+        descricao: 'Banner e título exibidos no topo da página Apoie o IEFC.',
+        tipo: 'objeto',
+        campos: [
+          { nome: 'imagem', label: 'Imagem de fundo do cabeçalho (opcional)', tipo: 'imagem', larguraTotal: true },
+          { nome: 'eyebrow', label: 'Etiqueta superior', tipo: 'texto' },
+          { nome: 'titulo', label: 'Título da página', tipo: 'texto' },
+          { nome: 'lead', label: 'Descrição introdutória', tipo: 'textoLongo', larguraTotal: true },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'navegacao',
+    titulo: 'Menu e Rodapé',
+    blocos: [
+      {
+        id: 'navLinks',
+        chave: 'navLinks',
+        titulo: 'Links do menu e rodapé',
+        descricao: 'Itens de navegação exibidos na barra superior e na coluna Navegar do rodapé.',
+        tipo: 'lista',
+        tituloItem: (item, i) => item.label || `Link ${i + 1}`,
+        campos: [
+          { nome: 'label', label: 'Texto exibido no menu', tipo: 'texto' },
+          { nome: 'to', label: 'Página de destino', tipo: 'destino' },
+        ],
+      },
+      {
+        id: 'agenda',
+        chave: 'agenda',
+        titulo: 'Lista auxiliar de agenda',
+        descricao: 'Lista institucional complementar de atividades.',
+        tipo: 'lista',
+        tituloItem: (item, i) => item.title || `Item ${i + 1}`,
+        campos: [
+          { nome: 'day', label: 'Dia', tipo: 'texto' },
+          { nome: 'month', label: 'Mês', tipo: 'texto' },
+          { nome: 'type', label: 'Formato / Local', tipo: 'texto' },
+          { nome: 'title', label: 'Título', tipo: 'texto' },
+        ],
+      },
+    ],
+  },
+]
+

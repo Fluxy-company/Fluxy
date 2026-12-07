@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
 import { ToastProvider } from './contexts/ToastContext.jsx'
 import { AuthProvider } from './contexts/AuthContext.jsx'
+import { ConteudoProvider } from './contexts/ConteudoContext.jsx'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
 import './index.css'
 
@@ -13,7 +14,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
       <BrowserRouter>
         <ToastProvider>
           <AuthProvider>
-            <App />
+            <ConteudoProvider>
+              <App />
+            </ConteudoProvider>
           </AuthProvider>
         </ToastProvider>
       </BrowserRouter>
