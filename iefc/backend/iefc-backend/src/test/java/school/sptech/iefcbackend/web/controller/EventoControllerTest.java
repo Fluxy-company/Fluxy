@@ -13,6 +13,8 @@ import school.sptech.iefcbackend.domain.exception.RecursoNaoEncontradoException;
 import school.sptech.iefcbackend.domain.entity.Empresa;
 import school.sptech.iefcbackend.domain.entity.Eventos;
 import school.sptech.iefcbackend.usecase.evento.EventoService;
+import school.sptech.iefcbackend.web.dto.evento.EventoCalendarioRequest;
+import school.sptech.iefcbackend.web.dto.evento.EventoCalendarioResponse;
 
 import java.time.LocalDate;
 import java.util.Collections;
@@ -150,5 +152,33 @@ class EventoControllerTest {
                 .when(eventoService).deletarPorId(99L);
 
         assertThrows(RecursoNaoEncontradoException.class, () -> controller.deletarPorId(99L));
+    }
+
+    @Test
+    @DisplayName("GET /eventos/publicos deve retornar 200 com eventos públicos")
+    void listarPublicosDeveRetornar200() {
+        evento.setPublico(true);
+        when(eventoService.listarPublicos()).thenReturn(List.of(evento));
+
+        ResponseEntity<List<EventoCalendarioResponse>> response = controller.listarPublicos();
+
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals(1, response.getBody().size());
+        assertTrue(response.getBody().get(0).publico());
+    }
+
+    @Test
+    @DisplayName("POST /eventos/calendario deve retornar 201 com evento criado")
+    void criarCalendarioDeveRetornar201() {
+        EventoCalendarioRequest req = new EventoCalendarioRequest(
+                "Oficina", "Desc", LocalDate.of(2026, 6, 1), null,
+                null, null, "SP", "Oficina", true, Eventos.StatusEventos.ATIVO
+        );
+        when(eventoService.criarCalendario(req)).thenReturn(evento);
+
+        ResponseEntity<EventoCalendarioResponse> response = controller.criarCalendario(req);
+
+        assertEquals(HttpStatus.CREATED, response.getStatusCode());
+        assertNotNull(response.getBody());
     }
 }

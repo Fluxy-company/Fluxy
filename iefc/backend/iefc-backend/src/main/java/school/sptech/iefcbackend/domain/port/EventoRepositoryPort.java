@@ -18,5 +18,11 @@ public interface EventoRepositoryPort {
 
     List<Eventos> findByStatus(Eventos.StatusEventos status);
 
+    List<Eventos> findAllOrdered();
+
+    List<Eventos> findByPeriodo(LocalDate inicio, LocalDate fim);
+
+    List<Eventos> findPublicos(Eventos.StatusEventos statusExcluido);
+
     void delete(Eventos evento);
 }

@@ -11,8 +11,10 @@ import school.sptech.iefcbackend.domain.entity.Empresa;
 import school.sptech.iefcbackend.domain.entity.Eventos;
 import school.sptech.iefcbackend.domain.exception.RecursoNaoEncontradoException;
 import school.sptech.iefcbackend.domain.port.EventoRepositoryPort;
+import school.sptech.iefcbackend.web.dto.evento.EventoCalendarioRequest;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -203,5 +205,86 @@ class EventoServiceTest {
         assertThrows(RecursoNaoEncontradoException.class,
                 () -> service.deletarPorId(99L));
         verify(repository, never()).delete(any());
+    }
+
+    @Test
+    @DisplayName("criarCalendario deve salvar evento com datas, horários, local, categoria e flag público")
+    void criarCalendarioDeveSalvar() {
+        EventoCalendarioRequest req = new EventoCalendarioRequest(
+                "Reunião Geral",
+                "Alinhamento mensal",
+                LocalDate.of(2026, 5, 10),
+                LocalDate.of(2026, 5, 10),
+                LocalTime.of(14, 0),
+                LocalTime.of(16, 0),
+                "Online",
+                "Reunião",
+                true,
+                Eventos.StatusEventos.ATIVO
+        );
+        when(repository.save(any(Eventos.class))).thenAnswer(i -> i.getArgument(0));
+
+        Eventos salvo = service.criarCalendario(req);
+
+        assertEquals("Reunião Geral", salvo.getTitulo());
+        assertEquals(LocalTime.of(14, 0), salvo.getHoraInicio());
+        assertEquals("Online", salvo.getLocal());
+        assertEquals("Reunião", salvo.getCategoria());
+        assertTrue(salvo.getPublico());
+        verify(repository).save(any(Eventos.class));
+    }
+
+    @Test
+    @DisplayName("criarCalendario deve rejeitar dataFim anterior à data de início")
+    void criarCalendarioDeveRejeitarDataFimAnterior() {
+        EventoCalendarioRequest req = new EventoCalendarioRequest(
+                "Evento", null,
+                LocalDate.of(2026, 5, 10),
+                LocalDate.of(2026, 5, 9),
+                null, null, null, null, false, null
+        );
+
+        assertThrows(IllegalArgumentException.class, () -> service.criarCalendario(req));
+        verify(repository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("criarCalendario deve rejeitar horaFim anterior à horaInicio no mesmo dia")
+    void criarCalendarioDeveRejeitarHoraFimAnterior() {
+        EventoCalendarioRequest req = new EventoCalendarioRequest(
+                "Evento", null,
+                LocalDate.of(2026, 5, 10),
+                LocalDate.of(2026, 5, 10),
+                LocalTime.of(16, 0),
+                LocalTime.of(14, 0),
+                null, null, false, null
+        );
+
+        assertThrows(IllegalArgumentException.class, () -> service.criarCalendario(req));
+        verify(repository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("listarCalendario com período deve consultar findByPeriodo")
+    void listarCalendarioComPeriodo() {
+        LocalDate inicio = LocalDate.of(2026, 5, 1);
+        LocalDate fim = LocalDate.of(2026, 5, 31);
+        when(repository.findByPeriodo(inicio, fim)).thenReturn(List.of(evento));
+
+        List<Eventos> resultado = service.listarCalendario(inicio, fim);
+
+        assertEquals(1, resultado.size());
+        verify(repository).findByPeriodo(inicio, fim);
+    }
+
+    @Test
+    @DisplayName("listarPublicos deve consultar eventos públicos não cancelados")
+    void listarPublicosDeveConsultarPublicos() {
+        when(repository.findPublicos(Eventos.StatusEventos.CANCELADO)).thenReturn(List.of(evento));
+
+        List<Eventos> resultado = service.listarPublicos();
+
+        assertEquals(1, resultado.size());
+        verify(repository).findPublicos(Eventos.StatusEventos.CANCELADO);
     }
 }
